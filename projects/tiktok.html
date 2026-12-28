@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok claims vs opinions | Matthew Hermanto</title>
+<meta name="description" content="Can engagement data tell a factual claim from an opinion on TikTok? Data cleaning, a Welch's t-test and two classifiers in Python.">
+<meta property="og:title" content="TikTok claims vs opinions | Matthew Hermanto">
+<meta property="og:description" content="Can engagement data tell a factual claim from an opinion on TikTok? Data cleaning, a Welch's t-test and two classifiers in Python.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#151515">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23151515'/><path d='M8 24V15M16 24V8M24 24V19' stroke='%23fff' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="sub">
+<nav aria-label="Main">
+  <a class="logo" href="../index.html">Matthew Hermanto</a>
+  <a class="pill" href="../index.html#projects">Projects</a>
+  <a class="pill" href="../files/CV_Matthew_Hermanto.pdf">View CV</a>
+</nav>
+<main>
+<section class="case ink">
+  <div class="big"><p class="num"><span data-count="98">98</span>×</p><p class="cap">the views: videos that make a claim, compared with videos that share an opinion</p></div>
+  <div class="body">
+    <h1>Can engagement tell a claim from an opinion on TikTok?</h1>
+    <p>Moderators can't review every video. We tested whether engagement data alone can flag the ones making factual claims, so those can be reviewed first.</p>
+    <p class="tools">Python, pandas, SciPy, scikit-learn. Team course project, January to April 2026.</p>
+    <p class="links"><a href="https://github.com/MatMant0/tiktok-claim-analysis">Notebook and data on GitHub</a></p>
+  </div>
+  <figure class="panel">
+    <figcaption>Average views per video <span>18,733 videos</span></figcaption>
+    <div class="views">
+      <p>Claim <b>483,586</b></p><i style="width:100%"></i>
+      <p>Opinion <b>4,956</b></p><i style="width:1.02%"></i>
+    </div>
+  </figure>
+</section>
+<section class="story">
+  <div>
+    <h2>My part</h2>
+    <ul>
+      <li>Cleaned 19,382 records: removed 298 incomplete rows and trimmed the top 1% of views and likes.</li>
+      <li>Charted the data and ran a Welch's t-test on views (t = 163.1, p &lt; 0.001).</li>
+      <li>Built engagement rate and log views as features, then trained logistic regression and random forest models on a 70/15/15 split.</li>
+    </ul>
+    <h2>Result</h2>
+    <p>The random forest reached 99.5% test accuracy and logistic regression 98.9%. The forest missed 15 of 1,361 claim videos and raised no false alarms.</p>
+    <h2>What I would be careful about</h2>
+    <p>Views separate the two groups so sharply that this is an easy task for any model. A new video with few views yet would be much harder to classify.</p>
+  </div>
+  <figure class="panel tint">
+    <table class="matrix">
+      <caption>Random forest on 2,810 test videos it had never seen</caption>
+      <thead><tr><td></td><th scope="col">Predicted opinion</th><th scope="col">Predicted claim</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Actual opinion</th><td class="hit">1,449</td><td>0</td></tr>
+        <tr><th scope="row">Actual claim</th><td>15</td><td class="hit">1,346</td></tr>
+      </tbody>
+    </table>
+  </figure>
+</section>
+</main>
+<a class="next fog" href="spotify.html"><span>Next project</span><b>Spotify moods</b></a>
+<script src="../script.js"></script>
+</body>
+</html>
