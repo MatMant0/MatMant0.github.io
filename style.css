@@ -68,7 +68,7 @@ section{padding:clamp(64px,9vw,130px) var(--pad)}
 .body p,.body li{max-width:62ch}
 .body ul{padding-left:20px}.body li+li{margin-top:5px}
 .tools{font-size:.96rem;margin-top:12px;opacity:.82}
-.links{margin-top:18px;font-weight:700}
+.links{margin-top:18px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px 24px}
 .panel{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(18px,2.4vw,30px)}
 figcaption{font-weight:700;line-height:1.3}
 figcaption span{display:block;font-weight:400;color:var(--mid);font-size:.95rem;margin-top:3px}
