@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZARA summer sales | Matthew Hermanto</title>
-<meta name="description" content="Why do blouses sell less in summer? Price, season and category for 660 ZARA products, tested for whether the differences are real.">
+<meta name="description" content="Why do blouses sell less in summer? A Tableau dashboard on sales, price and stock for 660 ZARA products.">
 <meta property="og:title" content="ZARA summer sales | Matthew Hermanto">
-<meta property="og:description" content="Why do blouses sell less in summer? Price, season and category for 660 ZARA products, tested for whether the differences are real.">
+<meta property="og:description" content="Why do blouses sell less in summer? A Tableau dashboard on sales, price and stock for 660 ZARA products.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#151515">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23151515'/><path d='M8 24V15M16 24V8M24 24V19' stroke='%23fff' stroke-width='5'/></svg>">
@@ -25,64 +25,36 @@
 <main>
 <section class="case pale">
   <div class="big"><p class="num"><span data-count="267">267</span></p><p class="cap">units sold per blouse in summer, down from 320 in spring</p></div>
-  <div class="body">
-    <h1>Why do blouses sell less in summer?</h1>
-    <p>We looked at price, season and category for 660 ZARA products to find out. The answer: the drop is small enough to be chance, and price doesn't explain it.</p>
-    <p class="tools">Tableau, Python. Group course project, January to April 2026.</p>
-    <p class="links"><a href="https://github.com/MatMant0/zara-summer-blouse-dashboard">Data and files on GitHub</a></p>
+  <div class="body two">
+    <div>
+      <h1>Why do blouses sell less in summer?</h1>
+      <p>We compared sales, price and stock for 660 ZARA products to find out. Price alone doesn't explain it: skirts cost more on average and still sold more per item.</p>
+      <p class="tools">Tableau. Group course project, January to April 2026.</p>
+      <p class="links"><a href="https://github.com/MatMant0/zara-summer-blouse-dashboard">Data and files on GitHub</a></p>
+    </div>
+    <div>
+      <h2 class="small">My part</h2>
+      <p>With my team, I cleaned the data, chose what to measure and built the dashboard's four views.</p>
+    </div>
   </div>
-  <figure class="panel">
-    <figcaption>Average units sold per item in summer <span>Line shows the 95% confidence interval. The ranges overlap.</span></figcaption>
-    <div id="ci" class="ci"></div>
-  </figure>
 </section>
 <section class="story">
   <div>
-    <h2>My part</h2>
-    <p>With my team, I cleaned the data, chose what to measure and built the dashboard's four views.</p>
     <h2>What the data shows</h2>
     <ul>
-      <li>Blouses sit in the middle in summer. Jeans sell the most at 313 units per item, shorts the least at 184.</li>
-      <li>Price is not the reason. Skirts cost more than blouses and still sell more.</li>
-      <li>The drop from spring to summer could be chance (p = 0.30), and so could the gaps between categories (p = 0.22).</li>
+      <li>In summer, jeans (313 units per item) and skirts (301) sold better than blouses (267).</li>
+      <li>The most expensive summer item was a blouse at $149.88. On average, though, skirts ($92.62) and shirts ($90.02) cost more than blouses ($83.06).</li>
+      <li>Summer blouses ran out of stock most often of all eight categories: 4.25 times per item on average.</li>
     </ul>
   </div>
   <div>
-    <h2>Recommendation</h2>
-    <p>Don't cut summer blouse prices based on this data. Collect more summer sales first, because 20 products are too few to be sure.</p>
     <h2>What I would be careful about</h2>
     <p>The Excel file our group first loaded into Tableau had the wrong category for 584 of the 660 products. The dashboard now uses the original CSV, so its numbers match this page.</p>
-  </div>
-</section>
-<section class="wide">
-  <div class="scroll" tabindex="0" role="region" aria-label="Summer sales and price by category">
-  <table class="data">
-    <caption>Summer sales and price by category</caption>
-    <thead><tr><th scope="col">Category</th><th scope="col" class="n">Products</th><th scope="col" class="n">Units sold per item</th><th scope="col" class="n">Average price</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Jeans</th><td class="n">20</td><td class="n">313</td><td class="n">$81.1</td></tr>
-      <tr><th scope="row">Skirt</th><td class="n">13</td><td class="n">301</td><td class="n">$92.6</td></tr>
-      <tr><th scope="row">Shoes</th><td class="n">9</td><td class="n">272</td><td class="n">$64.5</td></tr>
-      <tr class="top"><th scope="row">Blouse</th><td class="n">20</td><td class="n">267</td><td class="n">$83.1</td></tr>
-      <tr><th scope="row">Shirt</th><td class="n">21</td><td class="n">263</td><td class="n">$90.0</td></tr>
-      <tr><th scope="row">Dress</th><td class="n">12</td><td class="n">236</td><td class="n">$83.8</td></tr>
-      <tr><th scope="row">Jacket</th><td class="n">12</td><td class="n">210</td><td class="n">$70.8</td></tr>
-      <tr><th scope="row">Shorts</th><td class="n">7</td><td class="n">184</td><td class="n">$85.5</td></tr>
-    </tbody>
-  </table>
   </div>
 </section>
 <section class="screens">
   <h2>The dashboard</h2>
   <figure><img loading="lazy" src="../assets/zara-dashboard.jpg" width="1600" height="947" alt="Tableau dashboard with four charts: sales by season, blouse sales by year, summer stock-outs and summer prices by category"><figcaption>Tableau, corrected version <span>Total sales by season, blouse sales by year, summer stock-outs and summer prices. Blouses sold more in total in summer than in spring because there were more of them: 20 products against 14.</span></figcaption></figure>
-</section>
-<section class="listen">
-  <h2>Listen to five years of sales</h2>
-  <div class="eq-head">
-    <p id="readout">Each bar is one month, all products. Higher sales play a higher note.</p>
-    <button type="button" id="play">Play the data</button>
-  </div>
-  <div class="eq" id="eq" role="img" aria-label="Column chart of units sold per month from January 2018 to December 2022. Values range from 2,028 to 3,520."></div>
 </section>
 </main>
 <a class="next fog" href="smartumkm.html"><span>Next project</span><b>SmartUMKM</b></a>

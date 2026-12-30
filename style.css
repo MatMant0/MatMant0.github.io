@@ -3,7 +3,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
-#home h1,.num,.next b,.listen h2,.screens h2,.title,.huge,.numbers b,#card b,#menu>a,#loader b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
+#home h1,.num,.next b,.screens h2,.title,.huge,.numbers b,#card b,#menu>a,#loader b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
 a{color:inherit;text-underline-offset:4px}
 img{display:block;max-width:100%;height:auto}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #8a8a8a;outline-offset:3px}
@@ -31,8 +31,7 @@ section{padding:clamp(64px,9vw,130px) var(--pad)}
 .story ul{padding-left:20px}.story li+li{margin-top:7px}
 .tint{background:var(--pale)}
 .tint .matrix td:not(.hit){background:#fff}.tint .matrix thead td{background:none!important}
-.listen{background:var(--ink);color:#fff;padding-bottom:0;overflow:hidden}
-.listen h2,.screens h2{font-size:clamp(2.4rem,6.4vw,6rem)}
+.screens h2{font-size:clamp(2.4rem,6.4vw,6rem)}
 .screens figure{margin-top:clamp(28px,4vw,56px)}
 .screens img{width:100%;border-radius:14px;border:1px solid var(--line)}
 .screens figcaption{margin-top:12px;font-size:1.2rem}
@@ -41,13 +40,6 @@ section{padding:clamp(64px,9vw,130px) var(--pad)}
 .next b{display:block;font-size:clamp(2.6rem,8vw,8rem);transition:translate .5s var(--ease)}
 .next:hover b{translate:.12em 0}
 
-.eq-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0 18px}
-.eq-head p{min-height:3.1em;display:flex;align-items:center}
-#play{flex:none;font:600 1rem "Hanken Grotesk",sans-serif;color:var(--ink);background:#fff;border:0;border-radius:99px;min-height:46px;padding:0 22px;cursor:pointer}
-#play:hover{background:#cfcfcf}
-.eq{margin:0 calc(var(--pad)*-1);display:flex;align-items:flex-end;gap:clamp(1px,.3vw,5px);height:clamp(170px,32svh,330px);touch-action:pan-y}
-.eq i{flex:1;background:#6e6e6e;transform-origin:bottom;transition:background .15s}
-.eq i.on{background:#fff}
 
 
 .case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px) clamp(32px,6vw,96px);align-items:start}
@@ -78,13 +70,7 @@ figcaption span{display:block;font-weight:400;color:var(--mid);font-size:.95rem;
 .matrix tbody th{text-align:left}
 .matrix tbody td{background:#e8e8e8;text-align:center;font-size:1.35rem;font-weight:700;height:76px;border-radius:8px}
 .matrix .hit{background:var(--ink);color:#fff}
-.ci,.wer{margin-top:14px}
-.ci div{display:grid;grid-template-columns:66px minmax(0,1fr) 38px;gap:10px;align-items:center;height:38px}
-.ci .plot{position:relative;height:100%}
-.ci .plot i{position:absolute;top:18px;height:2px;background:#a3a3a3}
-.ci .plot u{position:absolute;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#a3a3a3;border:2px solid #fff}
-.ci .on{font-weight:700}.ci .on i,.ci .on u{background:var(--s1)}
-.ci b{text-align:right;font-weight:inherit;font-variant-numeric:tabular-nums}
+.wer{margin-top:14px}
 .legend{display:flex;gap:18px;margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
 .s1{background:var(--s1)}.s2{background:var(--s2)}

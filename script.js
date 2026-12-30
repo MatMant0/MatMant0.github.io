@@ -16,59 +16,8 @@
   };
 
   /* ---------- Charts on the project pages ---------- */
-  // Units sold per month in the ZARA dataset, January 2018 to December 2022
-  const sales = [
-    2763,3262,2740,2805,3286,3202,2638,2894,2287,3490,3038,2970,
-    2965,3289,2928,2241,3305,2638,3003,3252,2500,3439,2176,3059,
-    2899,2410,3485,2775,3285,2729,3044,2892,3366,3520,2303,2942,
-    2074,3260,3383,2735,2628,2028,3110,3132,2882,3134,3306,2893,
-    2918,2703,2963,2959,2574,3169,3011,2352,2555,3014,3170,3492];
-  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const top = Math.max(...sales), low = Math.min(...sales);
-  let stopMusic = () => {};
-
   const charts = r => {
-    const eq = $("#eq", r), ci = $("#ci", r), wer = $("#wer", r);
-    if (eq) {
-      eq.innerHTML = sales.map(v => `<i style="height:${v / top * 100}%"></i>`).join("");
-      const cells = [...eq.children], readout = $("#readout", r), intro = readout.textContent, play = $("#play", r);
-      const show = i => {
-        cells.forEach((c, k) => c.classList.toggle("on", k === i));
-        readout.textContent = i < 0 ? intro : `${months[i % 12]} ${2018 + Math.floor(i / 12)}: ${sales[i].toLocaleString("en-US")} units sold`;
-      };
-      const at = e => { const b = eq.getBoundingClientRect(); return Math.max(0, Math.min(59, Math.floor((e.clientX - b.left) / b.width * 60))); };
-      let timer = 0, audio;
-      ["pointermove", "pointerdown"].forEach(ev => eq.addEventListener(ev, e => { if (!timer) show(at(e)); }));
-      eq.addEventListener("pointerleave", () => { if (!timer) show(-1); });
-      // Play the data: higher sales, higher note (pentatonic scale)
-      const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
-      const stop = stopMusic = () => { clearInterval(timer); timer = 0; play.textContent = "Play the data"; show(-1); };
-      play.addEventListener("click", () => {
-        if (timer) return stop();
-        try { audio ??= new AudioContext(); audio.resume(); } catch { audio = null; }
-        let i = 0;
-        play.textContent = "Stop";
-        const step = () => {
-          if (i >= sales.length) return stop();
-          show(i);
-          if (audio) {
-            const n = scale[Math.round((sales[i] - low) / (top - low) * (scale.length - 1))];
-            const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-            o.type = "triangle"; o.frequency.value = 261.63 * 2 ** (n / 12);
-            g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
-            o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.34);
-          }
-          i++;
-        };
-        timer = setInterval(step, 135);
-        step();
-      });
-    }
-    // ZARA, summer items: category, items, average units, 95% CI. Recalculate with zara/recheck.py
-    const summer = [["Jeans",20,313,257.9,368.1],["Skirt",13,300.9,226.7,375.2],["Shoes",9,271.9,139,404.8],["Blouse",20,267.2,202.2,332.1],["Shirt",21,263.2,206.4,320],["Dress",12,235.7,159.7,311.6],["Jacket",12,209.6,150.2,268.9],["Shorts",7,184,72.2,295.8]];
-    const pct = v => (v / 420 * 100).toFixed(2) + "%";
-    if (ci) ci.innerHTML = summer.map(([name, n, mean, lo, hi]) =>
-      `<div class="${name === "Blouse" ? "on" : ""}" title="${name}: ${mean} units per item, 95% CI ${lo} to ${hi}, ${n} items"><span>${name}</span><span class="plot"><i style="left:${pct(lo)};width:${pct(hi - lo)}"></i><u style="left:${pct(mean)}"></u></span><b>${Math.round(mean)}</b></div>`).join("");
+    const wer = $("#wer", r);
     // Word error rate in percent, from the team's paper
     const bar = (name, v, c) => `<div title="${name}: ${v}%"><i class="${c}" style="width:${v / 9.49 * 76}%" role="img" aria-label="${name}"></i><b>${v}%</b></div>`;
     if (wer) wer.innerHTML = [["Clear audio", 4.24, 8.08], ["Background noise", 5.66, 9.49]].map(([label, zoom, meet]) =>
@@ -83,7 +32,7 @@
     e.target.classList.add("in");
     $$("[data-count]", e.target).forEach(count);
   }), { rootMargin: "0px 0px -8% 0px" });
-  const reveal = r => $$(".big,.body,.panel,.story>div,.wide,.listen h2,.screens figure,.next b,.title,.tag,.lead,.numbers,.filters,.rows,.grid>div,.time li,.huge,.acts", r)
+  const reveal = r => $$(".big,.body,.panel,.story>div,.wide,.screens figure,.next b,.title,.tag,.lead,.numbers,.filters,.rows,.grid>div,.time li,.huge,.acts", r)
     .forEach(el => { el.classList.add("rv"); seen.observe(el); });
   reveal(document);
 
@@ -244,7 +193,6 @@
       let page;
       try { const r = await fetch(url); if (!r.ok) throw 0; page = new DOMParser().parseFromString(await r.text(), "text/html"); }
       catch { location.href = url; return; }
-      stopMusic();
       const parts = [page.querySelector("main"), page.querySelector(".next")];
       parts.forEach(p => ["src", "href"].forEach(k => [p, ...p.querySelectorAll(`[${k}]`)].forEach(el => { if (el.hasAttribute(k)) el.setAttribute(k, new URL(el.getAttribute(k), url).href); })));
       const box = document.createElement("div");
@@ -263,7 +211,7 @@
       e.preventDefault();
       open(a.href);
     });
-    panel.addEventListener("close", () => { stopMusic(); inside.replaceChildren(); });
+    panel.addEventListener("close", () => inside.replaceChildren());
 
     /* ---------- CV viewer, menu, closing ---------- */
     const doc = $("#doc");
