@@ -13,12 +13,6 @@ section{padding:clamp(64px,9vw,130px) var(--pad)}
 
 
 
-.songs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
-.songs h3{font-size:1rem;margin:0 0 4px}
-.songs svg{display:block;width:100%;border-left:1px solid #a3a3a3;border-bottom:1px solid #a3a3a3}
-.songs path{fill:none;stroke-width:4;stroke-linecap:round;stroke-opacity:.75}
-.songs .e{stroke:var(--s1)}.songs .c{stroke:var(--s2)}
-.axis{font-size:.92rem;color:var(--mid);margin-top:8px}
 .wide{padding-top:0}
 .scroll{overflow-x:auto}
 .data{border-collapse:collapse;width:100%;min-width:560px;font-size:1.04rem}
